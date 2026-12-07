@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Your Bookings</h2>
+<ul>
+    {% for booking in bookings %}
+        <li>{{ booking.book.title }} (borrowed on {{ booking.date_borrowed }})</li>
+    {% empty %}
+        <li>No books borrowed yet.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

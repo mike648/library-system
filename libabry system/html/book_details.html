@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{{ book.title }}</h2>
+<p><strong>Author:</strong> {{ book.author }}</p>
+<p>{{ book.description }}</p>
+
+{% if book.available %}
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Borrow</button>
+    </form>
+{% else %}
+    <p><em>This book is currently unavailable.</em></p>
+{% endif %}
+{% endblock %}
